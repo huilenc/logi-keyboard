@@ -5,7 +5,7 @@ export function LogoBluetooth() {
         logi
       </div>
 
-      <div className="flex absolute mt-3 flex-row items-center gap-11 ml-22">
+      <div className="flex absolute mt-3 flex-row items-center gap-[45px] ml-22">
         {Array.from({ length: 3 }).map((_, i) => (
           <div
             key={i}
