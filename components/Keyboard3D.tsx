@@ -1,24 +1,17 @@
 "use client";
 
-import {
-  arrowKeys,
-  firstRowKeys,
-  Keys,
-  lastRowKeys,
-} from "@/app/utils/keyboardKeys";
-import {
-  asdfRowKeys,
-  numberRowKeys,
-  qwertyRowKeys,
-  zxcvRowKeys,
-} from "@/app/utils/keyFunc";
+import { arrowKeys, firstRowKeys, lastRowKeys } from "@/app/utils/keyboardKeys";
 import {
   arrowPositions,
+  asdfRowKeys,
   computeRowPositions,
   FN_D,
   FN_ROW_Z,
   MAIN_ROW_D,
+  numberRowKeys,
+  qwertyRowKeys,
   ROW_Z,
+  zxcvRowKeys,
 } from "@/app/utils/keyLayout3d";
 import { Html } from "@react-three/drei";
 import { memo, useMemo, useRef } from "react";
@@ -28,17 +21,6 @@ import { Key3D, wedgeBoardY } from "./Key3D";
 const KEY_D = MAIN_ROW_D - 0.04; // = 0.71  key depth (slightly narrower than slot)
 const FN_KEY_D = FN_D - 0.04; // = 0.36
 
-// ── Wedge board ───────────────────────────────────────────────────────────────
-// The board footprint is a rounded rectangle (large oval corners from above).
-// The wedge shape (front thin, back thick) is created by deforming the vertices
-// after extrusion: bottom face stays at Y=0, top face varies by Z.
-//
-// Board dimensions in world space:
-//   X: -5.2 … +5.2  (width  = 10.4)
-//   Z: -2.7 … +2.7  (depth  =  5.4,  front = +Z, back = -Z)
-//   Y: 0 (bottom, flat) → topH(z) (top, wedge)
-//
-// topH must match Key3D.tsx: FRONT_H=0.12, RISE=0.13/5.35
 const BOARD_W = 11.7;
 const BOARD_D = 5.4;
 const BOARD_R = 0.5; // corner radius → adjust for more/less oval
@@ -123,28 +105,17 @@ function WedgeBoard({ ref }: { ref: React.RefObject<THREE.Mesh> }) {
 const LOGO_Z = -2.36;
 const FLAT = -1.571; // perfectly horizontal
 
-function LogoLayer() {
+function LogoLayer({ ref }: { ref: React.RefObject<THREE.Mesh> }) {
   const logoY = useMemo(() => wedgeBoardY(LOGO_Z), []);
   return (
     <Html
       transform
       rotation={[FLAT, 0, 0]}
-      position={[0, logoY + 0.1, LOGO_Z]}
-      scale={0.018}
+      position={[0, logoY, LOGO_Z]}
       center
-      occlude={false}
+      occlude={ref ? [ref] : undefined}
     >
-      <div
-        style={{
-          pointerEvents: "none",
-          fontFamily: "var(--font-sofia), sans-serif",
-          color: "#D7D7D7",
-          fontSize: 26,
-          fontWeight: 600,
-          lineHeight: 1,
-          userSelect: "none",
-        }}
-      >
+      <div className="flex justify-center items-center font-gothic pointer-events-none text-[#a8a8a8] text-sm font-semibold user-select-none">
         logi
       </div>
     </Html>
@@ -199,7 +170,6 @@ const BtLight = memo(function BtLight({
   );
 });
 
-// ── Back Side Refinement ──────────────────────────────────────────────────────
 const BACK_PANEL_COLOR = "#F7F7F8";
 const BACK_LINE_COLOR = "#A8A8A8";
 const FOOT_COLOR = "#E6E7E9";
@@ -400,7 +370,7 @@ const RubberFoot = memo(function RubberFoot({
 });
 
 const SIDE_RIM_SHAPE = makeRoundedRectShape(0.18, 0.14, 0.082);
-const SIDE_COLOR_SHAPE = makeRoundedRectShape(0.1695, 0.127, 0.1);
+const SIDE_COLOR_SHAPE = makeRoundedRectShape(0.1695, 0.112, 0.1);
 const SIDE_BUTTON_SHAPE = makeRoundedRectShape(0.14, 0.13, 0.09);
 const SIDE_LED_SHAPE = makeRoundedRectShape(0.045, 0.02, 0.016);
 
@@ -543,7 +513,7 @@ export function Keyboard3D() {
   return (
     <group>
       <WedgeBoard ref={boardRef as React.RefObject<THREE.Mesh>} />
-      <LogoLayer />
+      <LogoLayer ref={boardRef as React.RefObject<THREE.Mesh>} />
 
       <group>
         <BackPerimeterBorder />
@@ -629,8 +599,8 @@ export function Keyboard3D() {
       ))}
       {arrows.map((a, i) => (
         <Key3D
-          key={a.char}
-          k={arrowKeys[i] as Keys}
+          key={arrowKeys[i].id}
+          k={arrowKeys[i]}
           x={a.x}
           z={a.z}
           w={a.w}

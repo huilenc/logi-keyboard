@@ -42,7 +42,6 @@ export const firstRowKeys: Keys[] = [
   {
     id: "f6",
     subtitle: "F6",
-    icon: "settings",
   },
   {
     id: "f7",
