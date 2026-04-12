@@ -204,13 +204,13 @@ export const fourRowsKeys: Keys[] = [
   },
   {
     id: "left bracket",
-    title: "{",
-    subtitle: "[",
+    title: "[",
+    subtitle: "{",
   },
   {
     id: "right bracket",
-    title: "}",
-    subtitle: "]",
+    title: "]",
+    subtitle: "}",
   },
   {
     id: "backslash-vertical-bar",
@@ -363,22 +363,18 @@ export const lastRowKeys: Keys[] = [
 export const arrowKeys: Keys[] = [
   {
     id: "up-arrow",
-    title: "up",
     icon: "bx:bxs-up-arrow",
   },
   {
     id: "left-arrow",
-    title: "left",
     icon: "bx:bxs-left-arrow",
   },
   {
     id: "down-arrow",
-    title: "down",
     icon: "bx:bxs-down-arrow",
   },
   {
     id: "right-arrow",
-    title: "right",
     icon: "bx:bxs-right-arrow",
   },
 ];

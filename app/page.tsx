@@ -1,5 +1,8 @@
-import { Body } from "@/components/Body";
+import { IconPreload } from "@/components/3d/IconPreload";
+import SceneLoader from "@/components/3d/SceneLoader";
 
 export default function Home() {
-  return <Body />;
+  <IconPreload />;
+  return <SceneLoader />;
+  // return <Body />;
 }
