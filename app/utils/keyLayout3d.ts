@@ -1,27 +1,6 @@
 import { fourRowsKeys, type Keys } from "./keyboardKeys";
 
-// ── Board ─────────────────────────────────────────────────────────────────────
-export const BOARD = { w: 12, h: 0.3, d: 5.8 };
-
-// ── Key heights (total = straight + 2 × bevel, see Key3D.tsx) ────────────────
-export const KEY_H_MAIN = 0.2;
-export const KEY_H_FN = 0.2;
-
-// ── Row depths ────────────────────────────────────────────────────────────────
-export const FN_D = 0.4; // function-key row depth
-export const MAIN_ROW_D = 0.75; // each of the 5 main rows
-
-// ── Horizontal gap between keys in the same row ───────────────────────────────
-export const H_GAP = 0.07;
-
-// ── Usable width ──────────────────────────────────────────────────────────────
-const CONTENT_W = 11.0;
-
-// ── Row Z centers (board center = 0) ─────────────────────────────────────────
-// Rows are spaced 0.78 apart (MAIN_ROW_D 0.75 + gap 0.03).
-// Adjust these numbers to move rows closer or further apart.
-export const FN_ROW_Z = -2.15;
-export const ROW_Z = [-1.48, -0.74, 0.06, 0.85, 1.63] as const;
+import { CONTENT_W, H_GAP } from "./constants";
 
 // ── Key flex widths ───────────────────────────────────────────────────────────
 export const KEY_FLEX: Record<string, number> = {
