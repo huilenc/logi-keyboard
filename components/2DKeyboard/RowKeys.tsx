@@ -4,7 +4,7 @@ import {
   numberRowKeys,
   qwertyRowKeys,
   zxcvRowKeys,
-} from "@/app/utils/keyFunc";
+} from "@/app/utils/keyLayout3d";
 import { Icon } from "@iconify/react";
 import { ArrowTile } from "./ArrowTile";
 

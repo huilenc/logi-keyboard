@@ -6,7 +6,6 @@ import { memo, useMemo } from "react";
 import * as THREE from "three";
 import { FnKeyLabel, MainKeyLabel } from "./KeyLabel";
 
-// Wedge top in Keyboard3D: front-top 0.06, back-top 0.22, depth span 4.8 (-2.4 ..2.4 in Z).
 // Must match Keyboard3D.tsx B_Z_FRONT / B_FRONT_H / B_RISE exactly
 const Z_FRONT = 2.7;
 const FRONT_H = 0.12;

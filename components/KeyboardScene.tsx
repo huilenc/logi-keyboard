@@ -21,8 +21,8 @@ export default function KeyboardScene() {
         <OrbitControls
           target={[0, 0.3, 0.4]}
           enablePan={false}
-          minPolarAngle={0} // ~18°  (= π/10)
-          maxPolarAngle={3.14} // ~85°  (= π/2.1)
+          minPolarAngle={0}
+          maxPolarAngle={3.14}
           minDistance={10}
           maxDistance={18}
         />

@@ -1,4 +1,4 @@
-import { KEY_FLEX } from "@/app/utils/keyFunc";
+import { KEY_FLEX } from "@/app/utils/keyLayout3d";
 import { Keys } from "@/app/utils/keyboardKeys";
 import { Icon } from "@iconify/react";
 

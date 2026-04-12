@@ -1,5 +1,5 @@
-import { IconPreload } from "@/components/3d/IconPreload";
-import SceneLoader from "@/components/3d/SceneLoader";
+import { IconPreload } from "@/components/IconPreload";
+import SceneLoader from "@/components/SceneLoader";
 
 export default function Home() {
   <IconPreload />;

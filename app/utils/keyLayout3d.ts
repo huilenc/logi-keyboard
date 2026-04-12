@@ -1,4 +1,4 @@
-import type { Keys } from "./keyboardKeys";
+import { fourRowsKeys, type Keys } from "./keyboardKeys";
 
 // ── Board ─────────────────────────────────────────────────────────────────────
 export const BOARD = { w: 12, h: 0.3, d: 5.8 };
@@ -66,8 +66,6 @@ export function computeRowPositions(
 
 // ── Arrow cluster sub-positions ───────────────────────────────────────────────
 export interface ArrowPos {
-  char: "↑" | "←" | "↓" | "→";
-  icon: string;
   x: number;
   z: number;
   w: number;
@@ -98,32 +96,24 @@ export function arrowPositions(
 
   return [
     {
-      char: "↑",
-      icon: "bx:bxs-up-arrow",
       x: midX,
       z: topZ,
       w: arrowW,
       d: arrowD,
     },
     {
-      char: "←",
-      icon: "bx:bxs-left-arrow",
       x: leftX,
       z: botZ,
       w: arrowW,
       d: arrowD,
     },
     {
-      char: "↓",
-      icon: "bx:bxs-down-arrow",
       x: midX,
       z: botZ,
       w: arrowW,
       d: arrowD,
     },
     {
-      char: "→",
-      icon: "bx:bxs-right-arrow",
       x: rightX,
       z: botZ,
       w: arrowW,
@@ -131,3 +121,8 @@ export function arrowPositions(
     },
   ];
 }
+
+export const numberRowKeys = fourRowsKeys.slice(0, 14); // ` 1 2 3 4 5 6 7 8 9 0 - = back
+export const qwertyRowKeys = fourRowsKeys.slice(14, 28); // tab Q W E R T Y U I O P [ ] \
+export const asdfRowKeys = fourRowsKeys.slice(28, 41); // caps A S D F G H J K L ; ' enter
+export const zxcvRowKeys = fourRowsKeys.slice(41, 53); // shift Z X C V B N M , . / shift
