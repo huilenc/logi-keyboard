@@ -9,7 +9,7 @@ export function LogoBluetooth() {
         {Array.from({ length: 3 }).map((_, i) => (
           <div
             key={i}
-            className={`w-2 h-1 rounded-2xl ${i === 0 ? "bg-[#7adb9f]" : "bg-[#d1d7e1]"}`}
+            className={`w-2 h-1 rounded-2xl ${i === 0 ? "bg-[#52b97a]" : "bg-[#d1d7e1]"}`}
           />
         ))}
       </div>

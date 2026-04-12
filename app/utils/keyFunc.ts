@@ -16,9 +16,3 @@ export const KEY_FLEX: Record<string, string> = {
   "shift-right": "flex-[2.3]",
   space: "flex-[6]",
 };
-
-// ── Font size scaled by label length ─────────────────────────────────────────
-export function labelSize(text: string): string {
-  if (text.length === 1) return "text-xs";
-  return "text-[10px]";
-}

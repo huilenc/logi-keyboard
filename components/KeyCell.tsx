@@ -1,4 +1,4 @@
-import { KEY_FLEX, labelSize } from "@/app/utils/keyFunc";
+import { KEY_FLEX } from "@/app/utils/keyFunc";
 import { Keys } from "@/app/utils/keyboardKeys";
 import { Icon } from "@iconify/react";
 
@@ -98,7 +98,7 @@ export function KeyCell({ k }: { k: Keys }) {
         )}
         {k.title && (
           <span
-            className={`leading-none text-[#A8A8A8] font-medium ${labelSize(k.title)} ${margin} ${k.id === "minus-underscore" ? "-translate-y-1.5 translate-x-[1px]" : ""}`}
+            className={`leading-none text-[#A8A8A8] font-medium ${margin} ${k.id === "minus-underscore" ? "-translate-y-1.5 translate-x-[1px]" : ""}`}
           >
             {k.title}
           </span>
