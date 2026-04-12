@@ -1,25 +1,20 @@
+ "use client";
+
+import {
+  arrowKeys,
+  firstRowKeys,
+  fourRowsKeys,
+  lastRowKeys,
+} from "@/app/utils/keyboardKeys";
 import { Icon } from "@iconify/react";
 
-const ICONS = [
-  "tabler:bluetooth",
-  "majesticons:home-simple-line",
-  "tabler:rectangle",
-  "tabler:arrow-back-up",
-  "ion:ios-rewind",
-  "lets-icons:stop-and-play-fill",
-  "ion:ios-fastforward",
-  "material-symbols:volume-mute",
-  "ic:baseline-volume-down",
-  "ic:sharp-volume-up",
-  "ion:ios-world-outline",
-  "f7:delete-right-fill",
-  "octicon:device-camera-24",
-  "f7:command",
-  "bx:bxs-up-arrow",
-  "bx:bxs-left-arrow",
-  "bx:bxs-down-arrow",
-  "bx:bxs-right-arrow",
-];
+const ICONS = Array.from(
+  new Set(
+    [...firstRowKeys, ...fourRowsKeys, ...lastRowKeys, ...arrowKeys]
+      .flatMap((key) => [key.icon, key.icon2])
+      .filter((icon): icon is string => Boolean(icon)),
+  ),
+);
 
 export function IconPreload() {
   return (

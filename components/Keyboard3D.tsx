@@ -105,28 +105,17 @@ function WedgeBoard({ ref }: { ref: React.RefObject<THREE.Mesh> }) {
 const LOGO_Z = -2.36;
 const FLAT = -1.571; // perfectly horizontal
 
-function LogoLayer() {
+function LogoLayer({ ref }: { ref: React.RefObject<THREE.Mesh> }) {
   const logoY = useMemo(() => wedgeBoardY(LOGO_Z), []);
   return (
     <Html
       transform
       rotation={[FLAT, 0, 0]}
-      position={[0, logoY + 0.1, LOGO_Z]}
-      scale={0.018}
+      position={[0, logoY, LOGO_Z]}
       center
-      occlude={false}
+      occlude={ref ? [ref] : undefined}
     >
-      <div
-        style={{
-          pointerEvents: "none",
-          fontFamily: "var(--font-sofia), sans-serif",
-          color: "#D7D7D7",
-          fontSize: 26,
-          fontWeight: 600,
-          lineHeight: 1,
-          userSelect: "none",
-        }}
-      >
+      <div className="flex justify-center items-center font-gothic pointer-events-none text-[#a8a8a8] text-sm font-semibold user-select-none">
         logi
       </div>
     </Html>
@@ -381,7 +370,7 @@ const RubberFoot = memo(function RubberFoot({
 });
 
 const SIDE_RIM_SHAPE = makeRoundedRectShape(0.18, 0.14, 0.082);
-const SIDE_COLOR_SHAPE = makeRoundedRectShape(0.1695, 0.119, 0.1);
+const SIDE_COLOR_SHAPE = makeRoundedRectShape(0.1695, 0.112, 0.1);
 const SIDE_BUTTON_SHAPE = makeRoundedRectShape(0.14, 0.13, 0.09);
 const SIDE_LED_SHAPE = makeRoundedRectShape(0.045, 0.02, 0.016);
 
@@ -524,7 +513,7 @@ export function Keyboard3D() {
   return (
     <group>
       <WedgeBoard ref={boardRef as React.RefObject<THREE.Mesh>} />
-      <LogoLayer />
+      <LogoLayer ref={boardRef as React.RefObject<THREE.Mesh>} />
 
       <group>
         <BackPerimeterBorder />

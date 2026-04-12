@@ -81,10 +81,19 @@ export const FnKeyLabel = memo(function FnKeyLabel({ k }: { k: Keys }) {
 
       {k.subtitle && (
         <span
-          className={`absolute ${k.id === "f5" ? "top-3.5 left-6" : "top-1.5"} ${k.id === "insert" ? "right-2.5" : k.id === "f10" || k.id === "f11" || k.id === "f12" ? "left-2" : "left-3"} text-[4px] leading-none ${isDark ? "text-[#E9E9E9]" : "text-[#838383]"}`}
+          className={`absolute ${k.id === "f5" ? "top-[15px] left-6" : "top-2"} ${k.id === "insert" ? "right-2.5" : k.id === "f10" || k.id === "f11" || k.id === "f12" ? "left-2" : "left-3"} text-[4px] leading-none ${isDark ? "text-[#E9E9E9]" : "text-[#838383]"}`}
         >
           {k.subtitle}
         </span>
+      )}
+      {k.icon2 && (
+        <Icon
+          icon={k.icon2}
+          width={6}
+          height={6}
+          className="absolute top-1.5 left-2.5 shrink-0"
+          color="#838383"
+        />
       )}
     </div>
   );
