@@ -189,6 +189,7 @@ const FEET_POS = [
   [-5.32, 2.26],
   [5.32, 2.26],
 ] as const;
+const FOOT_Y_OFFSET = 0.0035;
 const SIDE_SWITCH_Z = -2.08;
 const SIDE_LED_Z = -1.66;
 const SIDE_X = -BOARD_W / 2 - 0.002;
@@ -346,13 +347,16 @@ const RubberFoot = memo(function RubberFoot({
   z: number;
 }) {
   return (
-    <group position={[x, BACK_Y, z]}>
-      <mesh position={[0, -0.0015, 0]} renderOrder={4}>
-        <cylinderGeometry args={[0.272, 0.09, 0.0025, 24]} />
+    <group position={[x, BACK_Y - FOOT_Y_OFFSET, z]}>
+      <mesh position={[0, -0.0015, 0]} renderOrder={10}>
+        <cylinderGeometry args={[0.25, 0.09, 0.002, 24]} />
         <meshStandardMaterial
           color={BACK_LINE_COLOR}
           roughness={1}
           metalness={0}
+          polygonOffset
+          polygonOffsetFactor={-1}
+          polygonOffsetUnits={-1}
         />
       </mesh>
       <mesh position={[0, -0.0036, 0]} scale={[1, 0.08, 1]} renderOrder={5}>
@@ -379,7 +383,7 @@ const SIDE_RIM_EXTRUDE: THREE.ExtrudeGeometryOptions = {
   bevelEnabled: false,
 };
 const SIDE_COLOR_EXTRUDE: THREE.ExtrudeGeometryOptions = {
-  depth: 0.0004,
+  depth: 0,
   bevelEnabled: false,
 };
 const SIDE_BUTTON_EXTRUDE: THREE.ExtrudeGeometryOptions = {
@@ -420,9 +424,6 @@ function SidePowerCluster() {
           metalness={0.04}
           emissive={switchColor}
           emissiveIntensity={0.14}
-          polygonOffset
-          polygonOffsetFactor={-2}
-          polygonOffsetUnits={-2}
         />
       </mesh>
 

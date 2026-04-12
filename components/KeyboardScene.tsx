@@ -9,7 +9,7 @@ export default function KeyboardScene() {
     <div style={{ width: "100vw", height: "100vh", background: "#d1d5dc" }}>
       <Canvas
         dpr={[1, 1]}
-        camera={{ position: [0, 7, 11], fov: 48, near: 0.1, far: 100 }}
+        camera={{ position: [0, 180, 11], fov: 30, near: 0.1, far: 100 }}
         gl={{ antialias: true, powerPreference: "high-performance" }}
       >
         <ambientLight intensity={1} />
