@@ -5,10 +5,17 @@ import { Tilt } from "./Tilt";
 
 export default function KeyboardScene() {
   return (
-    <div style={{ width: "100vw", height: "100vh", background: "#d1d5dc", userSelect: "none" }}>
+    <div
+      style={{
+        width: "100vw",
+        height: "100vh",
+        background: "#d1d5dc",
+        userSelect: "none",
+      }}
+    >
       <Canvas
-        dpr={[1, 1]}
-        camera={{ position: [0, 10, 0], fov: 60, near: 0.1, far: 200 }}
+        // dpr={[1, 1]}
+        camera={{ position: [0, 10, 0], fov: 70 }}
         gl={{ antialias: true, powerPreference: "high-performance" }}
       >
         <ambientLight intensity={1} />
