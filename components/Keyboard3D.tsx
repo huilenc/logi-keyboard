@@ -1,37 +1,59 @@
 "use client";
 
+import {
+  BACK_LINE_COLOR,
+  BACK_PANEL_COLOR,
+  BACK_Y,
+  BATTERY_BOTTOM_R,
+  BATTERY_D,
+  BATTERY_OUTLINE,
+  BATTERY_W,
+  BATTERY_Z,
+  BOARD_D,
+  BOARD_EXTR,
+  BOARD_R,
+  BOARD_W,
+  BOTTOM_BELLY,
+  BOTTOM_BODY_DROP,
+  BT_COLORS,
+  BT_D,
+  BT_EXTRUDE,
+  BT_W,
+  B_FRONT_H,
+  B_RISE,
+  B_Z_FRONT,
+  EDGE_BELLY,
+  FEET_POS,
+  FLAT,
+  FN_KEY_D,
+  FN_ROW_Z,
+  FOOT_COLOR,
+  FOOT_Y_OFFSET,
+  KEY_D,
+  LOGO_Z,
+  OUTLINE_INSET,
+  ROW_Z,
+  SIDE_BUTTON_EXTRUDE,
+  SIDE_COLOR_EXTRUDE,
+  SIDE_LED_EXTRUDE,
+  SIDE_LED_Z,
+  SIDE_RIM_EXTRUDE,
+  SIDE_SWITCH_Z,
+  SIDE_X,
+} from "@/app/utils/constants";
 import { arrowKeys, firstRowKeys, lastRowKeys } from "@/app/utils/keyboardKeys";
 import {
   arrowPositions,
   asdfRowKeys,
   computeRowPositions,
-  FN_D,
-  FN_ROW_Z,
-  MAIN_ROW_D,
   numberRowKeys,
   qwertyRowKeys,
-  ROW_Z,
   zxcvRowKeys,
 } from "@/app/utils/keyLayout3d";
 import { Html } from "@react-three/drei";
 import { memo, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Key3D, wedgeBoardY } from "./Key3D";
-
-const KEY_D = MAIN_ROW_D - 0.04; // = 0.71  key depth (slightly narrower than slot)
-const FN_KEY_D = FN_D - 0.04; // = 0.36
-
-const BOARD_W = 11.7;
-const BOARD_D = 5.4;
-const BOARD_R = 0.5; // corner radius → adjust for more/less oval
-const BOARD_EXTR = 1.0; // raw extrusion depth (normalised away by deformation)
-// Wedge — keep in sync with Key3D.tsx
-const B_Z_FRONT = 2.7;
-const B_FRONT_H = 0.12;
-const B_RISE = 0.13 / 5.35;
-const BOTTOM_BODY_DROP = 0.03; // adds flat side-wall body thickness
-const BOTTOM_BELLY = 0.018; // subtle underside convexity on top of body drop
-const EDGE_BELLY = 0.003; // keeps corners from looking too flat
 
 // Rounded-rectangle shape in the XY plane (footprint before rotation)
 function makeBoardFootprint(w: number, d: number, r: number): THREE.Shape {
@@ -100,11 +122,6 @@ function WedgeBoard({ ref }: { ref: React.RefObject<THREE.Mesh> }) {
   );
 }
 
-// ── Logo ──────────────────────────────────────────────────────────────────────
-// LOGO_Z = -2.52 — behind the fn keys (which extend back to z ≈ -2.33)
-const LOGO_Z = -2.36;
-const FLAT = -1.571; // perfectly horizontal
-
 function LogoLayer({ ref }: { ref: React.RefObject<THREE.Mesh> }) {
   const logoY = useMemo(() => wedgeBoardY(LOGO_Z), []);
   return (
@@ -122,15 +139,6 @@ function LogoLayer({ ref }: { ref: React.RefObject<THREE.Mesh> }) {
   );
 }
 
-const BT_W = 0.16; // pill width
-const BT_D = 0.07; // pill depth
-const BT_EXTRUDE: THREE.ExtrudeGeometryOptions = {
-  depth: 0.0002,
-  bevelEnabled: true,
-  bevelThickness: 0.002,
-  bevelSize: 0.001,
-  bevelSegments: 4,
-};
 function makeBtShape() {
   const r = BT_D / 2;
   const half = (BT_W - BT_D) / 2;
@@ -142,10 +150,8 @@ function makeBtShape() {
   s.absarc(-half, 0, r, 1.571, 4.712, false);
   return s;
 }
-// One shape instance is fine — ExtrudeGeometry reads it, doesn't own it
-const BT_SHAPE = makeBtShape();
 
-const BT_COLORS = ["#52b97a", "#c8d0dc", "#c8d0dc"] as const;
+const BT_SHAPE = makeBtShape();
 
 const BtLight = memo(function BtLight({
   x,
@@ -169,30 +175,6 @@ const BtLight = memo(function BtLight({
     </mesh>
   );
 });
-
-const BACK_PANEL_COLOR = "#F7F7F8";
-const BACK_LINE_COLOR = "#A8A8A8";
-const FOOT_COLOR = "#E6E7E9";
-
-const BACK_Y = -BOTTOM_BODY_DROP - 0.005;
-const OUTLINE_INSET = 0.01;
-
-const BATTERY_W = 3.5;
-const BATTERY_D = 0.5;
-const BATTERY_OUTLINE = 0.01;
-const BATTERY_BOTTOM_R = 0.2;
-const BATTERY_Z = -2.34;
-
-const FEET_POS = [
-  [-5.32, -2.26],
-  [5.32, -2.26],
-  [-5.32, 2.26],
-  [5.32, 2.26],
-] as const;
-const FOOT_Y_OFFSET = 0.0035;
-const SIDE_SWITCH_Z = -2.08;
-const SIDE_LED_Z = -1.66;
-const SIDE_X = -BOARD_W / 2 - 0.002;
 
 function makeOutlineRingShape(
   outerW: number,
@@ -377,23 +359,6 @@ const SIDE_RIM_SHAPE = makeRoundedRectShape(0.18, 0.14, 0.082);
 const SIDE_COLOR_SHAPE = makeRoundedRectShape(0.1695, 0.112, 0.1);
 const SIDE_BUTTON_SHAPE = makeRoundedRectShape(0.14, 0.13, 0.09);
 const SIDE_LED_SHAPE = makeRoundedRectShape(0.045, 0.02, 0.016);
-
-const SIDE_RIM_EXTRUDE: THREE.ExtrudeGeometryOptions = {
-  depth: 0.00001,
-  bevelEnabled: false,
-};
-const SIDE_COLOR_EXTRUDE: THREE.ExtrudeGeometryOptions = {
-  depth: 0,
-  bevelEnabled: false,
-};
-const SIDE_BUTTON_EXTRUDE: THREE.ExtrudeGeometryOptions = {
-  depth: 0.01,
-  bevelEnabled: false,
-};
-const SIDE_LED_EXTRUDE: THREE.ExtrudeGeometryOptions = {
-  depth: 0.004,
-  bevelEnabled: false,
-};
 
 function SidePowerCluster() {
   const y = wedgeBoardY(SIDE_SWITCH_Z) * 0.5;
